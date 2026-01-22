@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BEM UNU SUMBAR - Kabinet Agnika Parivarta</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <style>
+      /* ========================================================= */
+      /* HALAMAN LANDAS (HERO SECTION) - STYLE BACKGROUND FULL */
+      /* ========================================================= */
+      #landing-page {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #333;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        text-align: center;
+        color: white;
+        transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+      }
+
+      #landing-page::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 0;
+      }
+
+      #landing-page.hide {
+        transform: translateY(-100%);
+      }
+
+      /* ========================================================= */
+      /* HALAMAN VISI MISI & FILOSOFI  */
+      /* ========================================================= */
+      #vision-mission-page,
+      #philosophy-page {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        /* Latar belakang gradien kreatif */
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        display: none;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        z-index: 9998;
+        padding: 40px 20px;
+        box-sizing: border-box;
+        overflow-y: auto;
+      }
+
+      /* Tambahan elemen dekoratif abstrak untuk latar belakang */
+      #vision-mission-page::before,
+      #philosophy-page::before {
+        content: "";
+        position: fixed;
+        top: -10%;
+        right: -10%;
+        width: 300px;
+        height: 300px;
+        background: rgba(229, 145, 0, 0.1);
+        border-radius: 50%;
+        z-index: -1;
+      }
+      #vision-mission-page::after,
+      #philosophy-page::after {
+        content: "";
+        position: fixed;
+        bottom: -10%;
+        left: -10%;
+        width: 400px;
+        height: 400px;
+        background: rgba(0, 86, 179, 0.05);
+        border-radius: 50%;
+        z-index: -1;
+      }
+
+      .vm-container {
+        max-width: 500px;
+        width: 100%;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        margin-bottom: 50px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .vm-title {
+        color: #e59100;
+        font-weight: 800;
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        border-bottom: 3px solid #0056b3;
+        display: inline-block;
+        padding-bottom: 5px;
+      }
+
+      .vm-content {
+        text-align: left;
+        margin-bottom: 20px;
+      }
+
+      .vm-content h3 {
+        color: #0056b3;
+        margin-bottom: 10px;
+      }
+
+      .vm-content p,
+      .vm-content li {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: #444;
+      }
+
+      /* MODIFIKASI: Logo diletakkan di tengah */
+      .philosophy-logo-img {
+        width: 180px;
+        max-width: 100%;
+        height: auto;
+        margin: 0 auto 30px auto;
+        display: block;
+        border-radius: 10px;
+        filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.1));
+      }
+
+      .hero-logos {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 20px;
+        z-index: 1;
+      }
+
+      .hero-logos img {
+        height: 70px;
+        cursor: pointer;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+        transition: transform 0.2s;
+      }
+
+      .hero-logos img:hover {
+        transform: scale(1.1);
+      }
+
+      .hero-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        margin: 0;
+        text-transform: uppercase;
+        z-index: 1;
+      }
+
+      .hero-kabinet {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #e59100;
+        margin: 10px 0;
+        text-transform: uppercase;
+        z-index: 1;
+      }
+
+      .hero-tagline {
+        font-size: 1rem;
+        font-style: italic;
+        margin-bottom: 30px;
+        opacity: 0.9;
+        z-index: 1;
+      }
+
+      .btn-explore {
+        background-color: #e59100;
+        color: white;
+        padding: 15px 40px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+        z-index: 1;
+      }
+
+      .btn-explore:hover {
+        background-color: #c27d00;
+        transform: scale(1.05);
+      }
+
+      .landing-controls {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        z-index: 2;
+      }
+
+      .btn-landing-edit {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: 1px solid white;
+        padding: 8px 12px;
+        border-radius: 5px;
+        font-size: 0.75rem;
+        cursor: pointer;
+        backdrop-filter: blur(5px);
+      }
+
+      :root {
+        --color-primary: #0056b3;
+        --color-accent: #e59100;
+        --color-whatsapp: #25d366;
+        --color-danger: #a93226;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #f0f0f0;
+        color: #333;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        min-height: 100vh;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 450px;
+        text-align: center;
+        background-color: rgba(255, 255, 255, 0.95);
+        padding: 30px 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        position: relative;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      .container.visible {
+        opacity: 1;
+      }
+
+      .bg-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.2);
+        z-index: -1;
+      }
+
+      .logo {
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+        margin-bottom: 0px;
+        border: 5px solid var(--color-primary);
+        border-radius: 0;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      h1 {
+        font-size: 1.8em;
+        color: var(--color-primary);
+        margin-bottom: 5px;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1em;
+        color: #555;
+        margin-top: 0;
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+      .tagline,
+      .info-text {
+        font-size: 0.9em;
+        color: #888;
+        margin-bottom: 30px;
+        font-style: italic;
+        font-weight: 400;
+        padding: 0 10px;
+      }
+
+      .links-section {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+      .link-button {
+        text-decoration: none;
+        background-color: var(--color-primary);
+        color: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1em;
+        transition: background-color 0.3s ease, transform 0.1s ease;
+        border: 2px solid var(--color-primary);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        cursor: pointer;
+      }
+      .link-button i {
+        margin-right: 10px;
+      }
+      .link-button:hover {
+        background-color: #004085;
+        transform: translateY(-2px);
+      }
+      .primary-link {
+        background-color: var(--color-accent);
+        border-color: var(--color-accent);
+      }
+      .primary-link:hover {
+        background-color: #c27d00;
+      }
+      .whatsapp-link {
+        background-color: var(--color-whatsapp);
+        border-color: var(--color-whatsapp);
+      }
+      .whatsapp-link:hover {
+        background-color: #1daa54;
+      }
+      .email-link {
+        background-color: var(--color-primary);
+        border-color: var(--color-primary);
+      }
+      .email-link:hover {
+        background-color: #004085;
+      }
+
+      .social-media a {
+        transition: transform 0.2s ease;
+        color: #555;
+      }
+      .social-media a:hover {
+        transform: translateY(-3px) scale(1.05);
+      }
+
+      .header-subsidiary {
+        background-color: var(--color-primary);
+        color: white;
+        padding: 10px 0;
+        margin-bottom: 20px;
+        border-radius: 8px;
+      }
+      .header-subsidiary h1 {
+        color: white;
+        font-size: 1.5em;
+        margin: 0;
+      }
+
+      .back-button {
+        display: inline-block;
+        margin-top: 15px;
+        margin-right: 5px;
+        text-decoration: none;
+        color: var(--color-primary);
+        font-weight: 600;
+        padding: 8px 15px;
+        border: 2px solid var(--color-primary);
+        border-radius: 5px;
+        transition: background-color 0.3s;
+      }
+      .back-button:hover {
+        background-color: #e0e0e0;
+      }
+
+      .btn-home {
+        display: inline-block;
+        margin-top: 15px;
+        text-decoration: none;
+        color: #fff;
+        background-color: #555;
+        font-weight: 600;
+        padding: 8px 15px;
+        border: 2px solid #555;
+        border-radius: 5px;
+        transition: background-color 0.3s;
+        cursor: pointer;
+      }
+      .btn-home:hover {
+        background-color: #333;
+      }
+
+      .doc-display-area {
+        min-height: 100px;
+        padding: 10px;
+        border: 1px dashed #ccc;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+      .doc-display-area iframe {
+        display: block;
+        margin: 10px auto;
+      }
+      .doc-display-area img {
+        max-width: 90%;
+        margin: 10px auto;
+        display: block;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .structure-list {
+        text-align: left;
+        padding: 0 10px;
+      }
+      .structure-list h3 {
+        color: var(--color-primary);
+        font-size: 1.2em;
+        margin-top: 20px;
+        border-bottom: 2px solid var(--color-accent);
+        padding-bottom: 5px;
+      }
+      .member-card {
+        display: flex;
+        align-items: center;
+        background: #f8f8f8;
+        padding: 10px;
+        border-radius: 8px;
+        border-left: 5px solid var(--color-primary);
+        margin-bottom: 12px;
+        cursor: pointer;
+      }
+      .member-photo {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 15px;
+        border: 2px solid var(--color-accent);
+        flex-shrink: 0;
+      }
+      .member-info {
+        flex-grow: 1;
+      }
+      .member-info strong {
+        display: block;
+        font-size: 1em;
+        color: #333;
+      }
+      .member-info span {
+        display: block;
+        font-size: 0.8em;
+        color: #555;
+      }
+
+      .edit-form-area {
+        background: #eef;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        border: 1px solid var(--color-primary);
+      }
+      .edit-form-area label {
+        display: block;
+        margin-top: 10px;
+        font-weight: 600;
+        color: var(--color-primary);
+        font-size: 0.9em;
+        text-align: left;
+      }
+      .edit-form-area input[type="text"],
+      .edit-form-area input[type="file"],
+      .edit-form-area select,
+      .edit-form-area textarea {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+      }
+      .edit-form-area button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        background-color: var(--color-accent);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        display: block;
+        margin-bottom: 5px;
+      }
+      .edit-form-area button:hover {
+        background-color: #c27d00;
+      }
+      .edit-form-area .close-button {
+        background-color: var(--color-danger);
+      }
+
+      .activity-display {
+        background: #fff;
+        padding: 15px;
+        border: 1px solid var(--color-primary);
+        border-radius: 8px;
+        margin-top: 15px;
+        text-align: left;
+      }
+      .activity-photo {
+        max-width: 100%;
+        height: auto;
+        margin: 10px 0;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .news-section {
+        margin-top: 40px;
+        border-top: 2px solid #ddd;
+        padding-top: 20px;
+        text-align: left;
+      }
+      .news-item {
+        background: #fff;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        border-left: 5px solid var(--color-accent);
+        cursor: pointer; /* Menandakan bisa diklik */
+      }
+      .news-item h4 {
+        margin: 0 0 5px 0;
+        color: var(--color-primary);
+      }
+      .news-item p {
+        font-size: 0.85em;
+        color: #666;
+        margin: 0;
+      }
+
+      .sub-page {
+        display: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #ffffff;
+        border-radius: 15px;
+        padding: inherit;
+        overflow-y: auto;
+      }
+
+      /* Tambahan Fitur Target Halaman Baru */
+      #pengaduan:target,
+      #beasiswa:target,
+      #lomba:target,
+      #kemitraan:target,
+      #kabinet:target,
+      #struktur:target,
+      #dokumen:target,
+      #berita-detail:target {
+        display: block;
+        z-index: 10;
+      }
+
+      .main-page {
+        display: block;
+      }
+
+      .container:has(.sub-page:target) .main-page {
+        display: none;
+      }
+
+      /* ========================================================= */
+      /* FITUR LOGIN ADMIN CSS */
+      /* ========================================================= */
+      .admin-only {
+        display: none;
+      }
+
+      #login-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 10000;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .login-box {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        width: 90%;
+        max-width: 350px;
+        text-align: center;
+      }
+
+      .login-box input,
+      .login-box select {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        box-sizing: border-box;
+      }
+
+      .login-box button {
+        width: 100%;
+        padding: 10px;
+        background: var(--color-primary);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .btn-logout {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        background: var(--color-danger);
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        z-index: 10001;
+        font-size: 0.8rem;
+        border: none;
+        cursor: pointer;
+        display: none;
+      }
+    </style>
+  </head>
+  <body onload="loadCabinetData()">
+    <button id="btnLogout" class="btn-logout" onclick="logoutAdmin()">
+      <i class="fas fa-sign-out-alt"></i> Logout Admin (<span
+        id="userLoggedIn"
+      ></span
+      >)
+    </button>
+
+    <div id="login-modal">
+      <div class="login-box">
+        <h2 style="color: var(--color-primary)">Admin Login</h2>
+        <p style="font-size: 0.8rem; color: #666">
+          Silahkan pilih Username dan masukkan password.
+        </p>
+
+        <select id="adminUsername">
+          <option value="">-- Pilih Username (Kementerian) --</option>
+          <option value="ADMIN_BEM">Administrator Utama</option>
+          <option value="LN">Kementerian Luar Negeri</option>
+          <option value="DN">Kementerian Dalam Negeri</option>
+          <option value="AGAMA">Kementerian Agama</option>
+          <option value="SOSMAS">Kementerian Sosial dan Masyarakat</option>
+          <option value="PERPEM">Kementerian Pergerakan Perempuan</option>
+          <option value="KAJISTRA">Kementerian Kajian dan Strategi</option>
+          <option value="KREKRAF">Kementerian Kreatif dan Ekonomi</option>
+          <option value="PORA">Kementerian Pemuda dan Olahraga</option>
+          <option value="PSDM">Kementerian PSDM</option>
+          <option value="KOMINFO">Kementerian KOMINFO</option>
+        </select>
+
+        <input
+          type="password"
+          id="adminPassword"
+          placeholder="Password Admin"
+        />
+        <button onclick="checkLogin()">Login</button>
+        <button onclick="hideLogin()" style="background: #ccc; margin-top: 5px">
+          Batal
+        </button>
+      </div>
+    </div>
+
+    <section id="landing-page">
+      <div class="hero-logos">
+        <img
+          id="landingLogo1"
+          src="logo.jpg.jpg.png"
+          alt="Logo UNIV"
+          onclick="document.getElementById('inputLandingLogo1').click()"
+          title="Klik untuk ganti logo UNIV"
+        />
+        <img
+          id="landingLogo2"
+          src="logo.jpg.jpg (2).png"
+          alt="Logo UNU"
+          onclick="document.getElementById('inputLandingLogo2').click()"
+          title="Klik untuk ganti logo BEMUNU"
+        />
+        <img
+          id="landingLogo3"
+          src="logo.jpg.jpg (3).png"
+          alt="Logo BEM"
+          onclick="document.getElementById('inputLandingLogo3').click()"
+          title="Klik untuk ganti logo BEM"
+        />
+      </div>
+
+      <input
+        type="file"
+        id="inputLandingLogo1"
+        style="display: none"
+        accept="image/*"
+        onchange="saveLandingLogo(1)"
+      />
+      <input
+        type="file"
+        id="inputLandingLogo2"
+        style="display: none"
+        accept="image/*"
+        onchange="saveLandingLogo(2)"
+      />
+      <input
+        type="file"
+        id="inputLandingLogo3"
+        style="display: none"
+        accept="image/*"
+        onchange="saveLandingLogo(3)"
+      />
+
+      <h3 class="hero-title">BEM UNU SUMBAR Periode 2025/2026</h3>
+      <h1 class="hero-kabinet">Kabinet Agnika Parivarta</h1>
+      <p class="hero-tagline">
+        Badan Eksekutif Mahasiswa (BEM) Universitas Nahdlatul Ulama (UNU)
+        Sumatera Barat merupakan organisasi mahasiswa yang memegang peranan
+        vital sebagai lembaga eksekutif tertinggi di tingkat universitas.
+        Sebagai aspirasi dari "suara" mahasiswa, BEM UNU Sumbar tidak hanya
+        sekadar wadah berkumpul, melainkan penggerak transformasi seluruh
+        sivitas akademika.
+      </p>
+      <div
+        style="
+          display: flex;
+          gap: 10px;
+          flex-direction: column;
+          align-items: center;
+        "
+      >
+        <button class="btn-explore" onclick="goToVisionMission()">
+          Jelajahi Kabinet
+        </button>
+        <button
+          id="btnLoginTrigger"
+          onclick="showLogin()"
+          style="
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.7rem;
+            cursor: pointer;
+            z-index: 10;
+          "
+        >
+          Admin Access
+        </button>
+      </div>
+
+      <div class="landing-controls admin-only">
+        <button
+          class="btn-landing-edit"
+          onclick="document.getElementById('inputHeroBg').click()"
+        >
+          <i class="fas fa-camera"></i> Ganti Foto Sampul
+        </button>
+        <p style="font-size: 0.6rem; margin: 0; opacity: 0.7">
+          *Klik logo atas untuk ganti logo
+        </p>
+      </div>
+      <input
+        type="file"
+        id="inputHeroBg"
+        style="display: none"
+        accept="image/*"
+        onchange="saveHeroBackground()"
+      />
+    </section>
+
+    <section id="vision-mission-page">
+      <div class="vm-container">
+        <h2 class="vm-title">Visi & Misi</h2>
+
+        <div class="vm-content">
+          <h3>Visi</h3>
+          <p>
+            "Mewujudkan BEM UNU SUMBAR sebagai organisasi kampus yang inklusif,
+            kredibel, visioner, dan proaktif, sebagai wadah mahasiswa untuk
+            berkembang, berinovasi, serta hadir sebagai agent of control yang
+            memberi dampak nyata bagi UNU SUMBAR, masyarakat, and bangsa
+            Indonesia melalui landasan ahlussunnah waljamaah.."
+          </p>
+        </div>
+
+        <div class="vm-content">
+          <h3>Misi</h3>
+          <ul>
+            <li>Membangun organisasi inklusif.</li>
+            <li>Menegakkan kredibilitas.</li>
+            <li>Bergerak proaktif.</li>
+            <li>Menjadi agent of control.</li>
+            <li>Menjadi organisasi visioner.</li>
+            <li>Memperluas kolaborasi dan jaringan (networking).</li>
+          </ul>
+        </div>
+
+        <button class="btn-explore" onclick="goToPhilosophy()">
+          Lihat Filosofi Logo
+        </button>
+        <button
+          class="btn-home"
+          style="margin-top: 10px; width: 100%; border-radius: 30px"
+          onclick="goLanding()"
+        >
+          🏠 Kembali ke Awal
+        </button>
+      </div>
+    </section>
+
+    <section id="philosophy-page">
+      <div class="vm-container">
+        <h2 class="vm-title">Filosofi Logo</h2>
+
+        <img
+          id="philLogoImg"
+          src="logo.jpg.jpg (2).png"
+          alt="Logo Kabinet"
+          class="philosophy-logo-img"
+          onclick="document.getElementById('inputLandingLogo3').click()"
+          title="Klik untuk ganti logo BEM"
+        />
+
+        <div class="vm-content">
+          <h3>Makna Nama: Agnika Parivarta</h3>
+          <p>
+            <strong>Agnika</strong> melambangkan api yang berkobar, simbol
+            semangat yang tak kunjung padam. <strong>Parivarta</strong> berarti
+            transformasi atau perubahan yang berkelanjutan.
+          </p>
+        </div>
+
+        <div class="vm-content">
+          <h3>Makna Visual</h3>
+          <ul>
+            <li>
+              <strong>Warna Merah:</strong> Melambangkan kejayaan, kemuliaan,
+              dan visi yang luhur.
+            </li>
+            <li>
+              <strong>Warna Biru keungguan:</strong> Mencerminkan
+              profesionalitas, kepercayaan, dan kedalaman intelektual.
+            </li>
+            <li>
+              <strong>Elemen Api:</strong> Merepresentasikan energi kreatif
+              mahasiswa yang proaktif and berani melakukan perubahan.
+            </li>
+            <li>
+              <strong>Bentuk Lingkaran:</strong> Simbol persatuan dan
+              inklusivitas seluruh elemen mahasiswa UNU Sumbar.
+            </li>
+          </ul>
+        </div>
+
+        <button class="btn-explore" onclick="enterApp()">
+          Lanjutkan ke Beranda
+        </button>
+        <button
+          class="btn-home"
+          style="margin-top: 10px; width: 100%; border-radius: 30px"
+          onclick="goToVisionMission()"
+        >
+          ⬅️ Kembali ke Visi Misi
+        </button>
+      </div>
+    </section>
+
+    <div class="bg-overlay"></div>
+
+    <div class="container" id="main-container">
+      <div class="main-page">
+        <div
+          id="logoContainer"
+          onclick="handleLogoClick()"
+          style="cursor: pointer; margin-bottom: 15px; text-align: center"
+        >
+          <img
+            id="bemLogoImage"
+            src="logo.jpg.jpg (4).png"
+            alt="Logo BEM UNU SUMBAR"
+            class="logo"
+            style="border-radius: 0; border: none"
+          />
+          <p
+            class="info-text admin-only"
+            style="
+              margin-bottom: 0px;
+              margin-top: 5px;
+              font-style: normal;
+              color: #0056b3;
+              font-weight: 600;
+            "
+          >
+            Klik logo untuk ganti
+          </p>
+        </div>
+
+        <div
+          id="logoEditorArea"
+          class="edit-form-area"
+          style="display: none; margin-bottom: 30px"
+        >
+          <h3><i class="fas fa-camera"></i> Unggah Logo Baru</h3>
+          <p class="info-text">
+            Pilih file gambar (JPG/PNG/GIF) untuk mengganti logo. Maksimum 1 MB.
+          </p>
+          <label for="inputLogoFile">Pilih File Logo:</label>
+          <input type="file" id="inputLogoFile" accept="image/*" />
+          <button type="button" onclick="saveLogo()">
+            <i class="fas fa-save"></i> Simpan Logo
+          </button>
+          <button
+            type="button"
+            onclick="toggleLogoEditor(false)"
+            class="close-button"
+            style="margin-top: 5px"
+          >
+            <i class="fas fa-times"></i> Batalkan
+          </button>
+        </div>
+
+        <h1>BEM UNU SUMBAR</h1>
+        <h2>Kabinet Agnika Parivarta</h2>
+        <p class="tagline">"Gerak terukur, Dampak terstruktur"</p>
+
+        <div class="links-section">
+          <a
+            href="javascript:void(0)"
+            class="link-button primary-link"
+            onclick="backToVisionMission()"
+          >
+            <i class="fas fa-eye"></i> 👁️ Lihat Visi, Misi & Filosofi
+          </a>
+          <a href="#pengaduan" class="link-button"
+            ><i class="fas fa-bullhorn"></i> 📲 Pusat Pengaduan</a
+          >
+          <a href="#kabinet" class="link-button"
+            ><i class="fas fa-info-circle"></i> ℹ️ Pusat Informasi</a
+          >
+          <a href="#beasiswa" class="link-button"
+            ><i class="fas fa-graduation-cap"></i> 📄 Informasi Beasiswa</a
+          >
+          <a href="#lomba" class="link-button"
+            ><i class="fas fa-trophy"></i> 📢 Informasi Lomba</a
+          >
+          <a href="#kemitraan" class="link-button"
+            ><i class="fas fa-handshake"></i> 🤝 Kemitraan & Kolaborasi</a
+          >
+        </div>
+
+        <div class="social-media">
+          <p class="tagline" style="margin-bottom: 0">Follow Us:</p>
+          <div
+            style="
+              display: flex;
+              justify-content: center;
+              gap: 20px;
+              margin-top: 10px;
+            "
+          >
+            <a
+              href="https://instagram.com/bem.unusumbar"
+              target="_blank"
+              style="color: #e4405f"
+              ><i class="fab fa-instagram fa-2x"></i
+            ></a>
+            <a
+              href="https://tiktok.com/@bemunusumbar25_"
+              target="_blank"
+              style="color: #333"
+              ><i class="fab fa-tiktok fa-2x"></i
+            ></a>
+            <a
+              href="mailto:bemunusumbar25@gmail.com"
+              style="color: var(--color-primary)"
+              ><i class="fas fa-envelope fa-2x"></i
+            ></a>
+          </div>
+        </div>
+
+        <div class="news-section">
+          <h3><i class="fas fa-newspaper"></i> Berita Acara Kegiatan</h3>
+          <div id="newsListContainer"></div>
+
+          <button
+            class="admin-only"
+            onclick="toggleNewsEditor(true)"
+            style="
+              margin-top: 15px;
+              font-size: 0.8em;
+              background: #777;
+              color: white;
+              border: none;
+              padding: 5px 10px;
+              border-radius: 5px;
+              cursor: pointer;
+            "
+          >
+            <i class="fas fa-plus"></i> Tambah Berita Acara
+          </button>
+
+          <div
+            id="newsEditorArea"
+            class="edit-form-area"
+            style="display: none; margin-top: 20px"
+          >
+            <label>Judul Berita Acara:</label>
+            <input
+              type="text"
+              id="inputNewsTitle"
+              placeholder="Contoh: Rapat Kerja Internal"
+            />
+            <label>Isi Berita Lengkap:</label>
+            <textarea
+              id="inputNewsDesc"
+              rows="5"
+              placeholder="Tuliskan isi berita di sini..."
+            ></textarea>
+            <button onclick="addNewsArticle()">Simpan Berita</button>
+            <button class="close-button" onclick="toggleNewsEditor(false)">
+              Batal
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pengaduan" class="sub-page">
+        <div class="header-subsidiary"><h1>Pusat Pengaduan</h1></div>
+        <h2>Layanan Aspirasi Mahasiswa</h2>
+        <p class="info-text">
+          Sampaikan aspirasi, kritik, atau aduan Anda. Kami menjamin kerahasiaan
+          data Anda.
+        </p>
+        <div class="links-section">
+          <a
+            href="https://forms.gle/5vKgFRoMob747xfUA"
+            class="link-button primary-link"
+            target="_blank"
+            ><i class="fas fa-file-alt"></i> Form Pengaduan Mahasiswa</a
+          >
+          <a
+            href="https://wa.me/6283188674817"
+            class="link-button whatsapp-link"
+            target="_blank"
+            ><i class="fab fa-whatsapp"></i> Konsultasi via WhatsApp</a
+          >
+          <a
+            href="mailto:bemunusumbar25@gmail.com"
+            class="link-button email-link"
+            ><i class="fas fa-envelope"></i> Kirim Email Resmi BEM</a
+          >
+        </div>
+        <a href="#" class="back-button">← Kembali ke Halaman Utama</a>
+        <button class="btn-home" onclick="goLanding()">🏠 Halaman Awal</button>
+      </div>
+
+      <div id="beasiswa" class="sub-page">
+        <div class="header-subsidiary"><h1>Informasi Beasiswa</h1></div>
+        <h2>Jangan Sampai Ketinggalan!</h2>
+        <p class="info-text">
+          Kumpulan informasi beasiswa internal dan eksternal terbaru untuk
+          mahasiswa UNU SUMBAR.
+        </p>
+        <div id="scholarshipDisplayArea" class="links-section">
+          <p id="scholarshipPlaceholder" style="color: #888">
+            Belum ada link beasiswa.
+          </p>
+        </div>
+
+        <div
+          id="scholarshipEditorArea"
+          class="edit-form-area admin-only"
+          style="margin-top: 20px"
+        >
+          <h3><i class="fas fa-edit"></i> Edit Link Beasiswa</h3>
+          <label>Nama Beasiswa:</label>
+          <input
+            type="text"
+            id="inputSchName"
+            placeholder="Contoh: Beasiswa KIP Kuliah"
+          />
+          <label>Link (URL):</label>
+          <input type="text" id="inputSchUrl" placeholder="https://..." />
+          <button onclick="addScholarshipLink()">Tambah/Update Link</button>
+          <button
+            class="close-button"
+            onclick="clearScholarshipData()"
+            style="background: #777"
+          >
+            Hapus Semua Link
+          </button>
+        </div>
+
+        <a href="#" class="back-button" style="margin-top: 20px"
+          >← Kembali ke Halaman Utama</a
+        >
+        <button class="btn-home" onclick="goLanding()">🏠 Halaman Awal</button>
+      </div>
+
+      <div id="lomba" class="sub-page">
+        <div class="header-subsidiary"><h1>Informasi Lomba</h1></div>
+        <h2>Raih Prestasi Terbaik Anda</h2>
+        <p class="info-text">
+          Informasi terbaru mengenai kompetisi, sayembara, dan ajang prestasi.
+        </p>
+        <div id="contestDisplayArea" class="links-section">
+          <p id="contestPlaceholder" style="color: #888">
+            Belum ada info lomba.
+          </p>
+        </div>
+
+        <div
+          id="contestEditorArea"
+          class="edit-form-area admin-only"
+          style="margin-top: 20px"
+        >
+          <h3><i class="fas fa-edit"></i> Edit Link Lomba</h3>
+          <label>Nama Lomba:</label>
+          <input
+            type="text"
+            id="inputContestName"
+            placeholder="Contoh: Lomba Debat Nasional"
+          />
+          <label>Link (URL):</label>
+          <input type="text" id="inputContestUrl" placeholder="https://..." />
+          <button onclick="addContestLink()">Tambah/Update Link</button>
+          <button
+            class="close-button"
+            onclick="clearContestData()"
+            style="background: #777"
+          >
+            Hapus Semua Link
+          </button>
+        </div>
+
+        <a href="#" class="back-button" style="margin-top: 20px"
+          >← Kembali ke Halaman Utama</a
+        >
+        <button class="btn-home" onclick="goLanding()">🏠 Halaman Awal</button>
+      </div>
+
+      <div id="kemitraan" class="sub-page">
+        <div class="header-subsidiary"><h1>Kemitraan & Kolaborasi</h1></div>
+        <h2>Jalin Sinergi Bersama BEM UNU SUMBAR</h2>
+        <p class="info-text">Dokumen Kemitraan diunggah di sini.</p>
+        <div id="partnershipDisplayArea" class="doc-display-area">
+          <p id="partnershipPlaceholder" style="color: #888">
+            Dokumen Kemitraan belum diunggah.
+          </p>
+          <a
+            id="downloadPartnershipLink"
+            href="#"
+            style="display: none"
+            class="link-button primary-link"
+            download="Dokumen_Kemitraan.pdf"
+            ><i class="fas fa-download"></i> Unduh Dokumen Kemitraan</a
+          >
+        </div>
+        <div
+          id="partnershipEditorArea"
+          class="edit-form-area admin-only"
+          style="text-align: center"
+        >
+          <h3><i class="fas fa-file-upload"></i> Unggah Dokumen Kemitraan</h3>
+          <input type="file" id="inputPartnershipFile" accept=".pdf, image/*" />
+          <button type="button" onclick="savePartnershipDocument()">
+            <i class="fas fa-save"></i> Simpan Dokumen
+          </button>
+        </div>
+        <div class="links-section" style="margin-top: 20px">
+          <a
+            href="mailto:bemunusumbar25@gmail.com"
+            class="link-button primary-link"
+            ><i class="fas fa-envelope"></i> Kirim Email Kemitraan</a
+          >
+          <a
+            href="https://wa.me/6282172756537"
+            class="link-button whatsapp-link"
+            target="_blank"
+            ><i class="fab fa-whatsapp"></i> Kontak Humas BEM</a
+          >
+        </div>
+        <a href="#" class="back-button">← Kembali ke Halaman Utama</a>
+        <button class="btn-home" onclick="goLanding()">🏠 Halaman Awal</button>
+      </div>
+
+      <div id="kabinet" class="sub-page">
+        <div class="header-subsidiary"><h1>Pusat Informasi</h1></div>
+        <h2>Struktur dan Profil Kabinet</h2>
+        <p class="info-text">
+          "Gerak terukur, Dampak terstruktur" | BEM UNU SUMBAR hadir mengawal
+          aspirasi.
+        </p>
+        <div class="links-section">
+          <a
+            href="https://unusumbar.ac.id/"
+            class="link-button primary-link"
+            target="_blank"
+            ><i class="fas fa-external-link-alt"></i> Website Utama UNU
+            SUMBAR</a
+          >
+          <a href="#struktur" class="link-button"
+            ><i class="fas fa-users"></i> Struktur Organisasi Kabinet</a
+          >
+          <a href="#dokumen" class="link-button"
+            ><i class="fas fa-file-pdf"></i> Dokumen Program Kerja Unggulan</a
+          >
+        </div>
+        <a href="#" class="back-button">← Kembali ke Halaman Utama</a>
+        <button class="btn-home" onclick="goLanding()">🏠 Halaman Awal</button>
+      </div>
+
+      <div id="dokumen" class="sub-page">
+        <div class="header-subsidiary"><h1>Dokumen Program Kerja</h1></div>
+        <h2>Kabinet Agnika Parivarta</h2>
+        <div id="documentDisplayArea" class="doc-display-area">
+          <p id="docPlaceholder" style="color: #888">Dokumen belum diunggah.</p>
+          <a
+            id="downloadDocumentLink"
+            href="#"
+            style="display: none"
+            class="link-button primary-link"
+            download="Dokumen_Proker_BEM.pdf"
+            ><i class="fas fa-download"></i> Unduh Dokumen Proker</a
+          >
+        </div>
+        <div
+          id="documentEditorArea"
+          class="edit-form-area admin-only"
+          style="text-align: center"
+        >
+          <h3><i class="fas fa-file-upload"></i> Unggah Dokumen</h3>
+          <input type="file" id="inputDocumentFile" accept=".pdf, image/*" />
+          <button type="button" onclick="saveDocument()">
+            <i class="fas fa-save"></i> Simpan Dokumen
+          </button>
+        </div>
+        <a href="#kabinet" class="back-button">← Kembali ke Profil Kabinet</a>
+        <a href="#" class="back-button">← Kembali ke Halaman Utama</a>
+        <button class="btn-home" onclick="goLanding()">🏠 Halaman Awal</button>
+      </div>
+
+      <div id="struktur" class="sub-page">
+        <div class="header-subsidiary"><h1>Struktur Organisasi</h1></div>
+        <h2>Kabinet Agnika Parivarta</h2>
+        <div class="structure-list">
+          <h3><i class="fas fa-crown"></i> Badan Pengurus Harian</h3>
+          <div id="coreExecutiveContainer"></div>
+          <div
+            id="coreExecutiveEditorArea"
+            class="edit-form-area admin-only"
+            style="display: none; text-align: center"
+          >
+            <h3>
+              <i class="fas fa-user-edit"></i> Edit Profil Badan Pengurus Harian
+            </h3>
+            <form id="coreExecutiveEditForm">
+              <label for="cePosition">Posisi:</label>
+              <select
+                id="cePosition"
+                onchange="openCoreExecutiveEditor(this.value)"
+              >
+                <option value="">-- Pilih Posisi --</option>
+                <option value="PRESMA">Presiden Mahasiswa</option>
+                <option value="WAPRES">Wakil Presiden Mahasiswa</option>
+                <option value="SEKJEN">Sekretaris Jenderal</option>
+                <option value="BENDAHARA">Bendahara</option>
+              </select>
+              <label for="ceName">Nama Lengkap:</label>
+              <input
+                type="text"
+                id="ceName"
+                placeholder="Contoh: Mychel Deanita"
+              />
+              <label for="inputCePhoto">Unggah Foto Profil:</label>
+              <input type="file" id="inputCePhoto" accept="image/*" />
+              <img
+                id="currentCePhoto"
+                src=""
+                style="
+                  max-width: 100%;
+                  max-height: 150px;
+                  display: none;
+                  margin-top: 10px;
+                  border-radius: 5px;
+                "
+              />
+              <button type="button" onclick="saveCoreExecutiveData()">
+                <i class="fas fa-save"></i> Simpan Profil
+              </button>
+              <button
+                type="button"
+                onclick="closeCoreExecutiveEditor()"
+                class="close-button"
+                style="margin-top: 5px"
+              >
+                <i class="fas fa-times"></i> Tutup Editor
+              </button>
+            </form>
+          </div>
+          <h3><i class="fas fa-sitemap"></i> Daftar Kementerian</h3>
+          <div id="ministerListContainer" class="links-section"></div>
+          <div id="activityDetailContainer" style="margin-top: 20px"></div>
+        </div>
+        <div
+          id="ministerEditorArea"
+          class="edit-form-area admin-only"
+          style="display: none; text-align: center"
+        >
+          <h3 id="editorTitle"><i class="fas fa-edit"></i> Edit Kegiatan</h3>
+          <form id="activityEditForm">
+            <input type="hidden" id="editorMinisterId" />
+            <textarea
+              id="activityText"
+              rows="5"
+              placeholder="Deskripsi kegiatan..."
+            ></textarea>
+            <label for="inputActivityPhoto">Unggah Foto Kegiatan:</label>
+            <input type="file" id="inputActivityPhoto" accept="image/*" />
+            <img
+              id="currentActivityPhoto"
+              src=""
+              style="
+                max-width: 100%;
+                max-height: 200px;
+                display: none;
+                margin-top: 10px;
+                border-radius: 5px;
+              "
+            />
+            <button type="button" onclick="saveActivityData()">
+              <i class="fas fa-save"></i> Simpan Kegiatan
+            </button>
+            <button
+              type="button"
+              onclick="closeMinisterEditor()"
+              class="close-button"
+              style="margin-top: 5px"
+            >
+              <i class="fas fa-times"></i> Tutup
+            </button>
+          </form>
+        </div>
+        <a href="#kabinet" class="back-button">← Kembali ke Profil Kabinet</a>
+        <a href="#" class="back-button">← Kembali ke Halaman Utama</a>
+        <button class="btn-home" onclick="goLanding()">🏠 Halaman Awal</button>
+      </div>
+
+      <div id="berita-detail" class="sub-page">
+        <div class="header-subsidiary"><h1>Berita Acara</h1></div>
+        <div
+          id="detailNewsContent"
+          class="activity-display"
+          style="border: none"
+        ></div>
+        <a href="#" class="back-button">← Kembali ke Beranda</a>
+        <button class="btn-home" onclick="goLanding()">🏠 Halaman Awal</button>
+      </div>
+    </div>
+
+    <script>
+      /* ========================================================= */
+      /* FITUR LOGIN ADMIN JAVASCRIPT */
+      /* ========================================================= */
+      const ADMIN_PASSWORD = "adminbem2025";
+
+      // Daftar kementerian sebagai referensi username
+      const VALID_USERNAMES = [
+        "ADMIN_BEM",
+        "LN",
+        "DN",
+        "AGAMA",
+        "SOSMAS",
+        "PERPEM",
+        "KAJISTRA",
+        "KREKRAF",
+        "PORA",
+        "PSDM",
+        "KOMINFO",
+      ];
+
+      function showLogin() {
+        document.getElementById("login-modal").style.display = "flex";
+      }
+
+      function hideLogin() {
+        document.getElementById("login-modal").style.display = "none";
+        document.getElementById("adminUsername").value = "";
+        document.getElementById("adminPassword").value = "";
+      }
+
+      function checkLogin() {
+        const user = document.getElementById("adminUsername").value;
+        const pass = document.getElementById("adminPassword").value;
+
+        if (!user) {
+          alert("Silahkan pilih Username!");
+          return;
+        }
+
+        // Contoh Logika: Semua kementerian menggunakan password yang sama
+        // atau Anda bisa modifikasi per kementerian.
+        if (VALID_USERNAMES.includes(user) && pass === ADMIN_PASSWORD) {
+          localStorage.setItem("isAdmin", "true");
+          localStorage.setItem("loggedInUser", user);
+          applyAdminStatus();
+          hideLogin();
+          alert(
+            "Login Berhasil sebagai " + user + "! Fitur edit sekarang tersedia."
+          );
+        } else {
+          alert("Password Salah!");
+        }
+      }
+
+      function logoutAdmin() {
+        localStorage.removeItem("isAdmin");
+        localStorage.removeItem("loggedInUser");
+        applyAdminStatus();
+        alert("Logout Berhasil.");
+        window.location.reload();
+      }
+
+      function applyAdminStatus() {
+        const isAdmin = localStorage.getItem("isAdmin") === "true";
+        const loggedInUser = localStorage.getItem("loggedInUser") || "";
+        const adminElements = document.querySelectorAll(".admin-only");
+
+        adminElements.forEach((el) => {
+          el.style.display = isAdmin ? "block" : "none";
+        });
+
+        document.getElementById("btnLogout").style.display = isAdmin
+          ? "block"
+          : "none";
+        document.getElementById("userLoggedIn").innerText = loggedInUser;
+        document.getElementById("btnLoginTrigger").style.display = isAdmin
+          ? "none"
+          : "block";
+
+        // Fitur Tambahan: Jika login sebagai kementerian spesifik,
+        // Admin hanya bisa mengedit bagian kementeriannya sendiri (Opsional).
+      }
+
+      function handleLogoClick() {
+        const isAdmin = localStorage.getItem("isAdmin") === "true";
+        if (isAdmin) {
+          toggleLogoEditor(true);
+        }
+      }
+
+      /* --- FUNGSI NAVIGASI --- */
+      function goToVisionMission() {
+        document.getElementById("landing-page").classList.add("hide");
+        document.getElementById("vision-mission-page").style.display = "flex";
+        document.getElementById("philosophy-page").style.display = "none";
+      }
+
+      function goToPhilosophy() {
+        document.getElementById("vision-mission-page").style.display = "none";
+        document.getElementById("philosophy-page").style.display = "flex";
+      }
+
+      function backToVisionMission() {
+        document.getElementById("main-container").classList.remove("visible");
+        document.getElementById("vision-mission-page").style.display = "flex";
+      }
+
+      function enterApp() {
+        document.getElementById("vision-mission-page").style.display = "none";
+        document.getElementById("philosophy-page").style.display = "none";
+        document.getElementById("main-container").classList.add("visible");
+      }
+
+      function goLanding() {
+        document.getElementById("landing-page").classList.remove("hide");
+        document.getElementById("vision-mission-page").style.display = "none";
+        document.getElementById("philosophy-page").style.display = "none";
+        document.getElementById("main-container").classList.remove("visible");
+        window.location.hash = "";
+      }
+
+      function loadLandingAssets() {
+        const bgData = localStorage.getItem("heroBackground");
+        if (bgData) {
+          document.getElementById(
+            "landing-page"
+          ).style.backgroundImage = `url('${bgData}')`;
+        }
+        const logo1 = localStorage.getItem("landingLogo1");
+        const logo2 = localStorage.getItem("landingLogo2");
+        const logo3 = localStorage.getItem("landingLogo3");
+        if (logo1) document.getElementById("landingLogo1").src = logo1;
+        if (logo2) {
+          document.getElementById("landingLogo2").src = logo2;
+          document.getElementById("landingLogo3").src = logo3;
+          document.getElementById("philLogoImg").src = logo3;
+        }
+      }
+
+      function saveHeroBackground() {
+        const file = document.getElementById("inputHeroBg").files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          localStorage.setItem("heroBackground", e.target.result);
+          document.getElementById(
+            "landing-page"
+          ).style.backgroundImage = `url('${e.target.result}')`;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function saveLandingLogo(num) {
+        const inputId = "inputLandingLogo" + num;
+        const imgId = "landingLogo" + num;
+        const storageKey = "landingLogo" + num;
+        const file = document.getElementById(inputId).files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          localStorage.setItem(storageKey, e.target.result);
+          document.getElementById(imgId).src = e.target.result;
+          if (num === 2)
+            document.getElementById("philLogoImg").src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      const MAX_FILE_SIZE_MB = 1;
+      const DEFAULT_LOGO_SRC = "logo.jpg.jpg";
+
+      const initialCoreExecutives = [
+        {
+          id: "PRESMA",
+          position: "Presiden Mahasiswa",
+          name: "Mychel Deanita",
+          photo: "",
+        },
+        {
+          id: "WAPRES",
+          position: "Wakil Presiden Mahasiswa",
+          name: "Ardom",
+          photo: "",
+        },
+        {
+          id: "SEKJEN",
+          position: "Sekretaris Jenderal",
+          name: "Suci Maifitriani",
+          photo: "",
+        },
+        {
+          id: "BENDAHARA",
+          position: "Bendahara",
+          name: "Atikah Salma Riskya",
+          photo: "",
+        },
+      ];
+
+      const initialMinisters = [
+        {
+          id: "LN",
+          name: "Kementerian Luar Negeri",
+          color: "#884EA0",
+          activityText: "Belum ada kegiatan.",
+          activityPhoto: "",
+        },
+        {
+          id: "DN",
+          name: "Kementerian Dalam Negeri",
+          color: "#2E86C1",
+          activityText: "Belum ada kegiatan.",
+          activityPhoto: "",
+        },
+        {
+          id: "AGAMA",
+          name: "Kementerian Agama",
+          color: "#1ABC9C",
+          activityText: "Belum ada kegiatan.",
+          activityPhoto: "",
+        },
+        {
+          id: "SOSMAS",
+          name: "Kementerian Sosial dan Masyarakat",
+          color: "#D35400",
+          activityText: "Belum ada kegiatan.",
+          activityPhoto: "",
+        },
+        {
+          id: "PERPEM",
+          name: "Kementerian Pergerakan Perempuan",
+          color: "#E74C3C",
+          activityText: "Belum ada kegiatan.",
+          activityPhoto: "",
+        },
+        {
+          id: "KAJISTRA",
+          name: "Kementerian Kajian dan Strategi",
+          color: "#7F8C8D",
+          activityText: "Belum ada kegiatan.",
+          activityPhoto: "",
+        },
+        {
+          id: "KREKRAF",
+          name: "Kementerian Kreatif dan Ekonomi",
+          color: "#F1C40F",
+          activityText: "Belum ada kegiatan.",
+          activityPhoto: "",
+        },
+        {
+          id: "PORA",
+          name: "Kementerian Pemuda dan Olahraga",
+          color: "#27AE60",
+          activityText: "Belum ada kegiatan.",
+          activityPhoto: "",
+        },
+        {
+          id: "PSDM",
+          name: "Kementerian PSDM",
+          color: "#34495E",
+          activityText: "Belum ada kegiatan.",
+          activityPhoto: "",
+        },
+        {
+          id: "KOMINFO",
+          name: "Kementerian KOMINFO",
+          color: "#1B4F72",
+          activityText: "Belum ada kegiatan.",
+          activityPhoto: "",
+        },
+      ];
+
+      function loadCabinetData() {
+        applyAdminStatus();
+        loadLandingAssets();
+        loadLogo();
+        loadCoreExecutives();
+        loadMinistersActivities();
+        loadActivityDetail();
+        loadDocument();
+        loadPartnershipDocument();
+        loadNews();
+        loadScholarships();
+        loadContests();
+      }
+
+      function loadLogo() {
+        const logoData = localStorage.getItem("bemLogo");
+        document.getElementById("bemLogoImage").src = logoData
+          ? logoData
+          : DEFAULT_LOGO_SRC;
+      }
+
+      function toggleLogoEditor(show) {
+        document.getElementById("logoEditorArea").style.display = show
+          ? "block"
+          : "none";
+        document.getElementById("logoContainer").style.display = show
+          ? "none"
+          : "block";
+      }
+
+      function saveLogo() {
+        const file = document.getElementById("inputLogoFile").files[0];
+        if (!file) return alert("Pilih file!");
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          localStorage.setItem("bemLogo", e.target.result);
+          document.getElementById("bemLogoImage").src = e.target.result;
+          toggleLogoEditor(false);
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function getCoreExecutives() {
+        const savedData = localStorage.getItem("core_executives");
+        return savedData ? JSON.parse(savedData) : initialCoreExecutives;
+      }
+
+      function loadCoreExecutives() {
+        const executives = getCoreExecutives();
+        const container = document.getElementById("coreExecutiveContainer");
+        container.innerHTML = "";
+        executives.forEach((ex) => {
+          const card = document.createElement("div");
+          card.className = "member-card";
+          card.onclick = () => {
+            if (localStorage.getItem("isAdmin") === "true")
+              openCoreExecutiveEditor(ex.id);
+          };
+          card.innerHTML = `
+                <img class="member-photo" src="${
+                  ex.photo || "placeholder.jpg"
+                }" alt="${ex.name}">
+                <div class="member-info">
+                    <strong>${ex.position}</strong>
+                    <span>${ex.name}</span>
+                </div>
+            `;
+          container.appendChild(card);
+        });
+      }
+
+      function openCoreExecutiveEditor(id) {
+        const executives = getCoreExecutives();
+        const ex = executives.find((e) => e.id === id);
+        if (!ex) return;
+        document.getElementById("coreExecutiveEditorArea").style.display =
+          "block";
+        document.getElementById("cePosition").value = ex.id;
+        document.getElementById("ceName").value = ex.name;
+        document.getElementById("currentCePhoto").src = ex.photo || "";
+        document.getElementById("currentCePhoto").style.display = ex.photo
+          ? "block"
+          : "none";
+      }
+
+      function closeCoreExecutiveEditor() {
+        document.getElementById("coreExecutiveEditorArea").style.display =
+          "none";
+      }
+
+      function saveCoreExecutiveData() {
+        const id = document.getElementById("cePosition").value;
+        const name = document.getElementById("ceName").value;
+        const file = document.getElementById("inputCePhoto").files[0];
+        let executives = getCoreExecutives();
+        const idx = executives.findIndex((e) => e.id === id);
+        executives[idx].name = name;
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            executives[idx].photo = e.target.result;
+            localStorage.setItem("core_executives", JSON.stringify(executives));
+            loadCoreExecutives();
+            closeCoreExecutiveEditor();
+          };
+          reader.readAsDataURL(file);
+        } else {
+          localStorage.setItem("core_executives", JSON.stringify(executives));
+          loadCoreExecutives();
+          closeCoreExecutiveEditor();
+        }
+      }
+
+      function getMinisters() {
+        const savedData = localStorage.getItem("ministers_activities");
+        return savedData ? JSON.parse(savedData) : initialMinisters;
+      }
+
+      function loadMinistersActivities() {
+        const ministers = getMinisters();
+        const container = document.getElementById("ministerListContainer");
+        container.innerHTML = "";
+        ministers.forEach((m) => {
+          const btn = document.createElement("a");
+          btn.className = "link-button";
+          btn.style.backgroundColor = m.color;
+          btn.style.borderColor = m.color;
+          btn.innerHTML = `<i class="fas fa-landmark"></i> ${m.name}`;
+          btn.onclick = () => {
+            if (localStorage.getItem("isAdmin") === "true")
+              openMinisterEditor(m.id);
+            else loadActivityDetail(m.id);
+          };
+          container.appendChild(btn);
+        });
+      }
+
+      function openMinisterEditor(id) {
+        const ministers = getMinisters();
+        const m = ministers.find((x) => x.id === id);
+        document.getElementById("ministerEditorArea").style.display = "block";
+        document.getElementById("editorMinisterId").value = m.id;
+        document.getElementById("editorTitle").innerText = "Edit " + m.name;
+        document.getElementById("activityText").value = m.activityText;
+        document.getElementById("currentActivityPhoto").src =
+          m.activityPhoto || "";
+        document.getElementById("currentActivityPhoto").style.display =
+          m.activityPhoto ? "block" : "none";
+        loadActivityDetail(id);
+      }
+
+      function closeMinisterEditor() {
+        document.getElementById("ministerEditorArea").style.display = "none";
+      }
+
+      function saveActivityData() {
+        const id = document.getElementById("editorMinisterId").value;
+        const text = document.getElementById("activityText").value;
+        const file = document.getElementById("inputActivityPhoto").files[0];
+        let ministers = getMinisters();
+        const idx = ministers.findIndex((m) => m.id === id);
+        ministers[idx].activityText = text;
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            ministers[idx].activityPhoto = e.target.result;
+            localStorage.setItem(
+              "ministers_activities",
+              JSON.stringify(ministers)
+            );
+            loadActivityDetail(id);
+            closeMinisterEditor();
+          };
+          reader.readAsDataURL(file);
+        } else {
+          localStorage.setItem(
+            "ministers_activities",
+            JSON.stringify(ministers)
+          );
+          loadActivityDetail(id);
+          closeMinisterEditor();
+        }
+      }
+
+      function loadActivityDetail(id = null) {
+        const container = document.getElementById("activityDetailContainer");
+        const ministers = getMinisters();
+        const m = id ? ministers.find((x) => x.id === id) : ministers[0];
+        if (m) {
+          container.innerHTML = `
+                <div class="activity-display">
+                    <h3>${m.name}</h3>
+                    <p>${m.activityText}</p>
+                    ${
+                      m.activityPhoto
+                        ? `<img src="${m.activityPhoto}" class="activity-photo">`
+                        : ""
+                    }
+                </div>`;
+        }
+      }
+
+      function loadDocument() {
+        const data = localStorage.getItem("document_proker");
+        if (data) {
+          const doc = JSON.parse(data);
+          document.getElementById("docPlaceholder").style.display = "none";
+          document.getElementById("downloadDocumentLink").style.display =
+            "flex";
+          document.getElementById("downloadDocumentLink").href = doc.dataUrl;
+        }
+      }
+
+      function saveDocument() {
+        const file = document.getElementById("inputDocumentFile").files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          localStorage.setItem(
+            "document_proker",
+            JSON.stringify({ name: file.name, dataUrl: e.target.result })
+          );
+          loadDocument();
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function loadPartnershipDocument() {
+        const data = localStorage.getItem("document_partnership");
+        if (data) {
+          const doc = JSON.parse(data);
+          document.getElementById("partnershipPlaceholder").style.display =
+            "none";
+          document.getElementById("downloadPartnershipLink").style.display =
+            "flex";
+          document.getElementById("downloadPartnershipLink").href = doc.dataUrl;
+        }
+      }
+
+      function savePartnershipDocument() {
+        const file = document.getElementById("inputPartnershipFile").files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          localStorage.setItem(
+            "document_partnership",
+            JSON.stringify({ name: file.name, dataUrl: e.target.result })
+          );
+          loadPartnershipDocument();
+        };
+        reader.readAsDataURL(file);
+      }
+
+      /* FITUR UPDATE: BERITA ACARA BISA DIKLIK */
+      function toggleNewsEditor(show) {
+        document.getElementById("newsEditorArea").style.display = show
+          ? "block"
+          : "none";
+      }
+
+      function addNewsArticle() {
+        const title = document.getElementById("inputNewsTitle").value;
+        const desc = document.getElementById("inputNewsDesc").value;
+        if (!title || !desc) return alert("Harap isi judul dan isi berita!");
+
+        const news = JSON.parse(localStorage.getItem("news_data") || "[]");
+        news.unshift({ title, desc });
+        localStorage.setItem("news_data", JSON.stringify(news));
+
+        document.getElementById("inputNewsTitle").value = "";
+        document.getElementById("inputNewsDesc").value = "";
+        toggleNewsEditor(false);
+        loadNews();
+      }
+
+      function loadNews() {
+        const container = document.getElementById("newsListContainer");
+        const news = JSON.parse(localStorage.getItem("news_data") || "[]");
+        const isAdmin = localStorage.getItem("isAdmin") === "true";
+
+        container.innerHTML =
+          news.length === 0
+            ? "<p class='info-text'>Belum ada berita acara.</p>"
+            : "";
+
+        news.forEach((item, index) => {
+          const div = document.createElement("div");
+          div.className = "news-item";
+          div.onclick = () => showNewsDetail(index); // Klik untuk detail
+          div.innerHTML = `
+            <h4>${item.title}</h4>
+            <p>${item.desc.substring(0, 100)}${
+            item.desc.length > 100 ? "..." : ""
+          }</p>
+            ${
+              isAdmin
+                ? `<button onclick="event.stopPropagation(); deleteNews(${index})" style="background:none; border:none; color:red; cursor:pointer; font-size:0.7em; padding:0; margin-top:5px;">Hapus</button>`
+                : ""
+            }
+          `;
+          container.appendChild(div);
+        });
+      }
+
+      function showNewsDetail(index) {
+        const news = JSON.parse(localStorage.getItem("news_data") || "[]");
+        const item = news[index];
+        const detailContainer = document.getElementById("detailNewsContent");
+
+        if (item) {
+          detailContainer.innerHTML = `
+            <h2 style="color:var(--color-primary);">${item.title}</h2>
+            <hr style="border: 1px solid #eee; margin: 15px 0;">
+            <p style="white-space: pre-wrap; line-height: 1.6; color: #444;">${item.desc}</p>
+          `;
+          window.location.hash = "berita-detail";
+        }
+      }
+
+      function deleteNews(index) {
+        if (confirm("Hapus berita ini?")) {
+          const news = JSON.parse(localStorage.getItem("news_data") || "[]");
+          news.splice(index, 1);
+          localStorage.setItem("news_data", JSON.stringify(news));
+          loadNews();
+        }
+      }
+
+      /* FITUR BEASISWA & LOMBA */
+      function loadScholarships() {
+        const container = document.getElementById("scholarshipDisplayArea");
+        const data = JSON.parse(
+          localStorage.getItem("scholarship_links") || "[]"
+        );
+        if (data.length > 0) {
+          document.getElementById("scholarshipPlaceholder").style.display =
+            "none";
+          container.innerHTML = "";
+          data.forEach((item) => {
+            const a = document.createElement("a");
+            a.href = item.url;
+            a.target = "_blank";
+            a.className = "link-button";
+            a.innerHTML = `<i class="fas fa-link"></i> ${item.name}`;
+            container.appendChild(a);
+          });
+        } else {
+          document.getElementById("scholarshipPlaceholder").style.display =
+            "block";
+          container.innerHTML = `<p id="scholarshipPlaceholder" style="color: #888">Belum ada link beasiswa.</p>`;
+        }
+      }
+
+      function addScholarshipLink() {
+        const name = document.getElementById("inputSchName").value;
+        const url = document.getElementById("inputSchUrl").value;
+        if (!name || !url) return alert("Isi Nama dan URL!");
+        let data = JSON.parse(
+          localStorage.getItem("scholarship_links") || "[]"
+        );
+        data.push({ name, url });
+        localStorage.setItem("scholarship_links", JSON.stringify(data));
+        document.getElementById("inputSchName").value = "";
+        document.getElementById("inputSchUrl").value = "";
+        loadScholarships();
+      }
+
+      function clearScholarshipData() {
+        if (confirm("Hapus semua link beasiswa?")) {
+          localStorage.removeItem("scholarship_links");
+          loadScholarships();
+        }
+      }
+
+      function loadContests() {
+        const container = document.getElementById("contestDisplayArea");
+        const data = JSON.parse(localStorage.getItem("contest_links") || "[]");
+        if (data.length > 0) {
+          document.getElementById("contestPlaceholder").style.display = "none";
+          container.innerHTML = "";
+          data.forEach((item) => {
+            const a = document.createElement("a");
+            a.href = item.url;
+            a.target = "_blank";
+            a.className = "link-button";
+            a.innerHTML = `<i class="fas fa-trophy"></i> ${item.name}`;
+            container.appendChild(a);
+          });
+        } else {
+          document.getElementById("contestPlaceholder").style.display = "block";
+          container.innerHTML = `<p id="contestPlaceholder" style="color: #888">Belum ada info lomba.</p>`;
+        }
+      }
+
+      function addContestLink() {
+        const name = document.getElementById("inputContestName").value;
+        const url = document.getElementById("inputContestUrl").value;
+        if (!name || !url) return alert("Isi Nama dan URL!");
+        let data = JSON.parse(localStorage.getItem("contest_links") || "[]");
+        data.push({ name, url });
+        localStorage.setItem("contest_links", JSON.stringify(data));
+        document.getElementById("inputContestName").value = "";
+        document.getElementById("inputContestUrl").value = "";
+        loadContests();
+      }
+
+      function clearContestData() {
+        if (confirm("Hapus semua link lomba?")) {
+          localStorage.removeItem("contest_links");
+          loadContests();
+        }
+      }
+    </script>
+  </body>
+</html>
